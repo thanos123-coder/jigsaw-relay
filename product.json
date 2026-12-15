@@ -1,0 +1,33 @@
+{
+  "name": "Jigsaw Relay",
+  "slug": "jigsaw-relay",
+  "job": "Repair a classroom jigsaw activity after absences leave teams without a presenter for a required topic.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "A teacher discovers that two home teams lost their water-cycle presenters today. A third team has one prepared expert. With two visiting rounds that student can visit both teams, one after the other.",
+  "tables": {
+    "settings": "One row with topics as distinct labels separated by | and rounds as the positive whole number of visiting periods after home presentations.",
+    "learners": "Use one unique learner alias, team label, assigned topic and present boolean per student. Include absent students to preserve team membership."
+  },
+  "method": "List each active team’s missing topics after home presentations. In each visiting round order gaps by the number of present experts for that topic, then team and topic input order. Assign the eligible expert with fewest visits to date, using row order for ties. Each guest can teach once per round and each team can host one guest. Skip a whole team if all its members are absent.",
+  "handoff": "Read visits aloud using round, destination and presenter. Check uncovered for remaining topics and workload for students making repeated trips. Add a round or restore an absent learner to compare.",
+  "limits": "The plan assumes visitors have finished their own presentations and can miss the visiting lesson at home. Greedy selection may require extra rounds.",
+  "checks": "One expert can cover two destinations in two rounds. A single round leaves one destination uncovered. A topic with no present expert remains unassigned.",
+  "pilot": "Try the plan alongside a teacher’s usual regrouping and count teams that heard every topic without extending the period.",
+  "review": {
+    "change": "Added a catch-up timetable that avoids assigning a learner to two recaps at the same time, whether listening or explaining.",
+    "guide": "Read recapTimetable by recapSlot after the visiting rounds. Pairs in the same slot can meet together, and lessonRound identifies the original visit.",
+    "test": "When two Red presenters return to one listener, the listener gives recaps in slots 1 and 2. A separate Blue pair can use slot 1.",
+    "limit": "Each pair gets one equal-length session. The first available slot rule can require more sessions than a globally shortest timetable."
+  },
+  "upgrade": {
+    "table": "learnerCoverage",
+    "title": "Check who missed a visitor",
+    "guide": "Compare missedWhileAway with teamTopicsMissing. Use recaps to pair a returning presenter with someone who stayed home for that lesson.",
+    "example": "Two teams of two learners each exchange one presenter in the same round. Both teams receive the topic, but each presenter needs one recap from the teammate who stayed.",
+    "change": "Added individual lesson coverage and recap partners drawn from the actual audience.",
+    "limit": "This assumes all present learners heard their home lessons. A chance to hear a topic does not establish mastery."
+  },
+  "tip": "A visit needs at least one learner at home to listen. Two one-person teams exchanging topics need separate rounds."
+}

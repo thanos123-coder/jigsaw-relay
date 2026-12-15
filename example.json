@@ -1,0 +1,52 @@
+{
+  "settings": [
+    {
+      "topics": "Water|Soil",
+      "rounds": 2
+    }
+  ],
+  "learners": [
+    {
+      "learner": "L1",
+      "team": "Red",
+      "topic": "Water",
+      "present": true
+    },
+    {
+      "learner": "L2",
+      "team": "Red",
+      "topic": "Soil",
+      "present": true
+    },
+    {
+      "learner": "L3",
+      "team": "Blue",
+      "topic": "Water",
+      "present": false
+    },
+    {
+      "learner": "L4",
+      "team": "Blue",
+      "topic": "Soil",
+      "present": true
+    },
+    {
+      "learner": "L5",
+      "team": "Gold",
+      "topic": "Water",
+      "present": false
+    },
+    {
+      "learner": "L6",
+      "team": "Gold",
+      "topic": "Soil",
+      "present": true
+    },
+    {
+      "learner": "L7",
+      "team": "Gray",
+      "topic": "Water",
+      "present": false
+    }
+  ]
+}

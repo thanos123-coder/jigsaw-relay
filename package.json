@@ -1,0 +1,19 @@
+{
+  "name": "jigsaw-relay",
+  "version": "0.2.0",
+  "description": "Repair a classroom jigsaw activity after absences leave teams without a presenter for a required topic.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "jigsaw-relay": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}
